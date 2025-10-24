@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Define your CSS variables for colors here. 
+      This makes theming much easier. 
+      Tailwind will pick these up if you configure tailwind.config.js
+    */
+
+    /* Example: Light mode colors */
+    --background: 0 0% 100%;
+    /* #ffffff */
+    --foreground: 222.2 84% 4.9%;
+    /* #0c0a09 */
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    /* ... etc. for accent, destructive, etc. */
+  }
+
+  .dark {
+    /* Example: Dark mode colors */
+    --background: 222.2 84% 4.9%;
+    /* #0c0a09 */
+    --foreground: 210 40% 98%;
+    /* #fafafa */
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    /* ... etc. */
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+
+    /* Smooth transition for color changes */
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  /* This ensures your app layout always fills at least the 
+    full height of the screen, which is better than a fixed vh.
+  */
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
