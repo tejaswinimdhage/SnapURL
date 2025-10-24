@@ -20,10 +20,11 @@ const PORT = process.env.PORT || 5000;
 
 // CORS configuration for production
 const corsOptions = {
-  origin:
-    process.env.NODE_ENV === "production"
-      ? [process.env.FRONTEND_URL || "https://your-app.vercel.app"]
-      : ["http://localhost:5173", "http://localhost:3000"],
+  origin: "*",
+  // origin:
+  //   process.env.NODE_ENV === "production"
+  //     ? [process.env.FRONTEND_URL || "https://your-app.vercel.app"]
+  //     : ["http://localhost:5173", "http://localhost:3000"],
   credentials: true,
   optionsSuccessStatus: 200,
   exposedHeaders: ["x-auth-token"],
@@ -57,7 +58,7 @@ app.get("/", (req, res) => {
     version: "1.0.0",
     endpoints: {
       health: "/health",
-      register: "/api/auth/register",
+      register: "/api/auth/register", 
       login: "/api/auth/login",
       shorten: "/api/shorten (protected)",
       urls: "/api/urls (protected)",
